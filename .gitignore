@@ -1,0 +1,50 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+**/.env
+!**/.env.example
+
+# Build outputs
+dist/
+**/dist/
+dist-ssr/
+*.tsbuildinfo
+.vite/
+
+# Databases & uploads
+*.db
+*.db-journal
+**/prisma/dev.db
+**/uploads/*
+!**/uploads/.gitkeep
+
+# Logs & caches
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+.cache/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Misc
+coverage/
+.turbo/
+*.local
