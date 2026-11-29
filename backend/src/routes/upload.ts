@@ -6,8 +6,10 @@ import authentication from "../middlewares/authentication";
 
 const router = express.Router();
 
-const uploadDir = path.join(__dirname, "../../uploads");
+const dataDir = process.env.DATA_DIR || path.join(__dirname, "../..");
+const uploadDir = path.join(dataDir, "uploads");
 if (!fs.existsSync(uploadDir)) fs.mkdirSync(uploadDir, { recursive: true });
+
 
 const storage = multer.diskStorage({
   destination: (_req, _file, cb) => cb(null, uploadDir),

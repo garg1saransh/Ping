@@ -1,4 +1,5 @@
 const TOKEN_KEY = "ping_token";
+const BASE = import.meta.env.VITE_BACKEND_URL || "";
 
 export const getToken = () => localStorage.getItem(TOKEN_KEY) || "";
 
@@ -23,7 +24,7 @@ export const apiFetch = async (path: string, options: RequestInit = {}) => {
     headers.set("Authorization", `Bearer ${token}`);
   }
 
-  return fetch(path, {
+  return fetch(`${BASE}${path}`, {
     ...options,
     headers,
     credentials: "include",

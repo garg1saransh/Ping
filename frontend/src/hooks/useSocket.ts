@@ -11,10 +11,12 @@ import {
 } from "../store/atoms/Chat";
 import { getToken } from "../utils/api";
 
+const BASE = import.meta.env.VITE_BACKEND_URL || "";
+
 const refreshConversations = async (setConversations: (v: any) => void) => {
   try {
     const token = getToken();
-    const res = await fetch("/api/chat/conversations", {
+    const res = await fetch(`${BASE}/api/chat/conversations`, {
       credentials: "include",
       headers: token ? { Authorization: `Bearer ${token}` } : {},
     });

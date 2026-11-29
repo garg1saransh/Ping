@@ -18,7 +18,9 @@ const Chat = () => {
   const setConversations = useSetRecoilState(conversationsState);
   const active = useRecoilValue(ChatDetails);
   const navigate = useNavigate();
-  const { socket } = useSocket("ws://localhost:8081");
+  const wsUrl = import.meta.env.VITE_WEBSOCKET_SERVER_URL ||
+    `${window.location.protocol === "https:" ? "wss" : "ws"}://${window.location.host}`;
+  const { socket } = useSocket(wsUrl);
   const [mobileShowChat, setMobileShowChat] = useState(false);
 
   useEffect(() => {

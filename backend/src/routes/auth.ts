@@ -121,9 +121,9 @@ router.get("/searchusers", authentication, async (req, res) => {
           q
             ? {
                 OR: [
-                  { username: { contains: q } },
-                  { name: { contains: q } },
-                  { email: { contains: q } },
+                  { username: { contains: q, mode: "insensitive" } },
+                  { name: { contains: q, mode: "insensitive" } },
+                  { email: { contains: q, mode: "insensitive" } },
                 ],
               }
             : {},

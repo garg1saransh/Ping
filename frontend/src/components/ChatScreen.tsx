@@ -178,9 +178,8 @@ const ChatScreen = ({ Socket, onBack }: Props) => {
     try {
       const form = new FormData();
       form.append("file", file);
-      const res = await fetch("/api/upload", {
+      const res = await apiFetch("/api/upload", {
         method: "POST",
-        headers: { Authorization: `Bearer ${getToken()}` },
         body: form,
       });
       const data = await res.json();
